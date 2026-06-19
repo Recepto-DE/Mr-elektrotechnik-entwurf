@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR-Elektrotechnik – Photovoltaik · Elektroinstallation · Veranstaltungstechnik · LED</title>
+<meta name="description" content="MR-Elektrotechnik in Bernried: Planung, Montage, Wartung und Reparatur von Photovoltaikanlagen, Elektroinstallation, Veranstaltungstechnik und LED-Technik.">
+<style>
+  :root{
+    --bg:#fbfcfe;
+    --paper:#ffffff;
+    --ink:#0d1117;
+    --ink-soft:#414a58;
+    --ink-dim:#8893a4;
+    --line:#eaeef4;
+    --line-2:#dde3ec;
+    --volt:#ffcb05;
+    --volt-deep:#f59e0b;
+    --circuit:#0a2a6b;
+    --circuit-bright:#1b5cff;
+    --circuit-ink:#06183f;
+    --mint:#10c8a8;
+    --pink:#ff5d8f;
+    --r-lg:26px;
+    --r-md:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  ::selection{background:var(--volt);color:var(--circuit-ink)}
+
+  /* ---- animated mesh bg ---- */
+  @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.1)}}
+  @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-50px,40px) scale(1.15)}}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:.9}}
+  @keyframes dash{to{stroke-dashoffset:-1000}}
+  @keyframes shimmer{to{background-position:200% center}}
+
+  /* ---- TOP STRIP ---- */
+  .strip{background:var(--circuit-ink);color:#c3d4f5;font-size:12.5px}
+  .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 24px;flex-wrap:wrap}
+  .strip a{color:#fff;font-weight:600}
+  .strip .s-right{display:flex;gap:22px;align-items:center}
+  .strip .live{display:inline-flex;align-items:center;gap:7px}
+  .strip .dot{width:7px;height:7px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 0 rgba(255,203,5,.7);animation:ring 2s infinite}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,203,5,.6)}70%{box-shadow:0 0 0 7px rgba(255,203,5,0)}100%{box-shadow:0 0 0 0 rgba(255,203,5,0)}}
+
+  /* ---- NAV ---- */
+  header.nav{position:sticky;top:0;z-index:200;background:rgba(251,252,254,.72);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--line);transition:.3s}
+  header.nav.scrolled{background:rgba(251,252,254,.92);box-shadow:0 6px 30px -16px rgba(10,42,107,.3)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo .bolt{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--volt),var(--volt-deep));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px -8px rgba(245,158,11,.75);position:relative;overflow:hidden}
+  .logo .bolt::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);background-size:200% 100%;animation:shimmer 3.5s linear infinite}
+  .logo .bolt svg{width:23px;height:23px;position:relative;z-index:2}
+  .logo .l1{font-weight:800;font-size:19px;letter-spacing:-.02em;line-height:1}
+  .logo .l1 b{color:var(--circuit-bright)}
+  .logo .l2{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);margin-top:4px}
+  nav.menu ul{list-style:none;display:flex;align-items:center;gap:3px}
+  nav.menu a{display:block;padding:9px 15px;font-size:14.5px;font-weight:600;color:var(--ink-soft);border-radius:9px;transition:.18s;position:relative}
+  nav.menu a:hover{color:var(--circuit-bright);background:rgba(27,92,255,.07)}
+  .nav-cta{margin-left:8px;padding:11px 22px;background:var(--ink);color:#fff !important;border-radius:11px;font-weight:700;font-size:14px;transition:.22s;display:inline-flex;align-items:center;gap:8px}
+  .nav-cta:hover{background:var(--circuit-bright);transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(27,92,255,.7)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+  .burger span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+  .mobile-menu{display:none;background:var(--paper);border-bottom:1px solid var(--line)}
+  .mobile-menu a{display:block;padding:14px 24px;font-weight:600;color:var(--ink-soft);border-bottom:1px solid var(--line)}
+  .mobile-menu a:hover{background:rgba(27,92,255,.06);color:var(--circuit-bright)}
+
+  /* ---- HERO ---- */
+  .hero{position:relative;overflow:hidden;background:var(--paper)}
+  .mesh{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .mesh .blob{position:absolute;border-radius:50%;filter:blur(70px)}
+  .mesh .b1{width:480px;height:480px;background:radial-gradient(circle,rgba(255,203,5,.5),transparent 70%);top:-140px;right:-80px;animation:float1 14s ease-in-out infinite}
+  .mesh .b2{width:520px;height:520px;background:radial-gradient(circle,rgba(27,92,255,.32),transparent 70%);bottom:-200px;left:-120px;animation:float2 18s ease-in-out infinite}
+  .mesh .b3{width:340px;height:340px;background:radial-gradient(circle,rgba(16,200,168,.28),transparent 70%);top:40%;left:50%;animation:float1 16s ease-in-out infinite}
+  .circuit-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.35}
+  .circuit-svg path{stroke-dasharray:8 12;animation:dash 30s linear infinite}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center;padding:78px 0 86px}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border:1px solid var(--line-2);padding:8px 16px;border-radius:100px;font-size:13px;font-weight:700;color:var(--circuit);box-shadow:0 6px 18px -10px rgba(0,0,0,.25)}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--volt-deep);box-shadow:0 0 10px var(--volt)}
+  .hero h1{margin-top:22px;font-size:clamp(38px,5.6vw,66px);line-height:1.02;font-weight:800;letter-spacing:-.03em}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--circuit-bright),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h1 .hl{position:relative;white-space:nowrap}
+  .hero h1 .hl::after{content:"";position:absolute;left:-2px;right:-2px;bottom:6px;height:14px;background:var(--volt);opacity:.55;z-index:-1;border-radius:4px;transform:rotate(-1deg)}
+  .hero p.lead{margin-top:24px;font-size:18px;color:var(--ink-soft);max-width:52ch}
+  .hero-cta{margin-top:32px;display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:13px;font-weight:700;font-size:15.5px;cursor:pointer;transition:.22s;border:none}
+  .btn-primary{background:var(--ink);color:#fff;box-shadow:0 14px 30px -12px rgba(13,17,23,.6)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(27,92,255,.6);background:var(--circuit-bright)}
+  .btn-ghost{background:rgba(255,255,255,.6);border:1px solid var(--line-2);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--circuit-bright);color:var(--circuit-bright)}
+  .hero-trust{margin-top:30px;display:flex;align-items:center;gap:16px;font-size:13.5px;color:var(--ink-dim)}
+  .hero-trust .chips{display:flex}
+  .hero-trust .chip{width:32px;height:32px;border-radius:50%;border:2px solid #fff;margin-left:-8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+  .chip.c1{background:#fff2c2;color:#b7860b}
+  .chip.c2{background:#dbe6ff;color:#1b5cff;margin-left:-10px}
+  .chip.c3{background:#cdf6ee;color:#0a9b81;margin-left:-10px}
+
+  /* ---- HERO BENTO ---- */
+  .bento{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(96px,auto);gap:14px}
+  .cell{position:relative;border-radius:var(--r-md);padding:22px;overflow:hidden;border:1px solid var(--line);background:var(--paper);transition:.3s;box-shadow:0 12px 30px -22px rgba(10,42,107,.4)}
+  .cell:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(10,42,107,.5)}
+  .cell .ci{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .cell .ci svg{width:22px;height:22px}
+  .cell .ct{font-weight:800;font-size:16px}
+  .cell .cs{font-size:12.5px;color:var(--ink-dim);margin-top:3px}
+  .cell.tall{grid-row:span 2}
+  .cell.pv{background:linear-gradient(160deg,#fffbe9,#fff1bf);border-color:#ffe89c}
+  .cell.pv .ci{background:#fff;color:var(--volt-deep)}
+  .cell.el{background:linear-gradient(160deg,#0a2a6b,#06183f);color:#fff;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between}
+  .cell.el .ci{background:rgba(255,255,255,.12)}
+  .cell.el .cs{color:#a9bce6}
+  .cell.el .big{font-size:34px;font-weight:800;color:var(--volt);line-height:1;margin-top:8px}
+  .cell.ev .ci{background:#ffe6ef;color:var(--pink)}
+  .cell.led .ci{background:#d9f8f1;color:var(--mint)}
+
+  /* ---- STATS ---- */
+  .stats{position:relative;background:var(--circuit-ink);color:#fff;overflow:hidden}
+  .stats::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 0%,rgba(27,92,255,.4),transparent 60%),radial-gradient(500px 300px at 10% 100%,rgba(255,203,5,.18),transparent 60%)}
+  .stats .wrap{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:46px 24px;text-align:center}
+  .stats .st .k{font-size:40px;font-weight:800;background:linear-gradient(120deg,#fff,var(--volt));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+  .stats .st .l{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#a9bce6;margin-top:8px}
+
+  /* ---- SECTIONS ---- */
+  section{padding:96px 0}
+  .sec-head{max-width:680px;margin-bottom:54px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--volt-deep);margin-bottom:16px}
+  .sec-eyebrow::before{content:"";width:24px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--volt),var(--volt-deep))}
+  .sec-head.center .sec-eyebrow::before{display:none}
+  .sec-head h2{font-size:clamp(30px,4.2vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.08}
+  .sec-head p{margin-top:16px;font-size:17px;color:var(--ink-soft)}
+
+  /* ---- SERVICES ---- */
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .svc{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:38px;transition:.3s;overflow:hidden}
+  .svc::before{content:"";position:absolute;inset:0;border-radius:var(--r-lg);padding:1.5px;background:linear-gradient(135deg,var(--volt),var(--circuit-bright));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.3s}
+  .svc:hover{transform:translateY(-6px);box-shadow:0 34px 64px -34px rgba(10,42,107,.5)}
+  .svc:hover::before{opacity:1}
+  .svc .num{position:absolute;top:28px;right:34px;font-size:54px;font-weight:800;color:var(--line);line-height:1;transition:.3s}
+  .svc:hover .num{color:#fbe8a3}
+  .svc .ic{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;background:linear-gradient(135deg,#eef3ff,#e0e9ff);transition:.3s}
+  .svc:hover .ic{transform:rotate(-6deg) scale(1.05)}
+  .svc .ic svg{width:30px;height:30px}
+  .svc h3{font-size:23px;font-weight:800;margin-bottom:8px}
+  .svc>p{color:var(--ink-soft);font-size:14.5px;margin-bottom:18px}
+  .svc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .svc ul li{font-size:13.5px;font-weight:700;color:var(--circuit);background:rgba(27,92,255,.07);padding:6px 13px;border-radius:100px;transition:.2s}
+  .svc:hover ul li{background:rgba(27,92,255,.12)}
+
+  /* ---- ABOUT ---- */
+  .about{background:linear-gradient(180deg,var(--bg),#f4f7fc);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-text h2{font-size:clamp(28px,3.8vw,40px);font-weight:800;line-height:1.1;margin-bottom:22px}
+  .about-text p{color:var(--ink-soft);font-size:17px;margin-bottom:18px}
+  .feat{display:flex;gap:13px;margin-top:16px;align-items:flex-start}
+  .feat .fi{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--volt),var(--volt-deep));display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--circuit-ink);font-weight:900;font-size:15px}
+  .feat .ft{font-weight:700;font-size:15.5px}
+  .feat .fs{font-size:14px;color:var(--ink-soft)}
+  .sig{margin-top:26px;display:inline-flex;align-items:center;gap:12px;font-weight:800;color:var(--circuit);font-size:16px;background:#fff;padding:12px 20px;border-radius:14px;border:1px solid var(--line)}
+  .about-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ab-tile{position:relative;border-radius:var(--r-md);padding:26px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 18px 40px -30px rgba(0,0,0,.3);transition:.3s}
+  .ab-tile:hover{transform:translateY(-4px)}
+  .ab-tile .big{font-size:30px;font-weight:800;color:var(--volt-deep);line-height:1}
+  .ab-tile .lbl{font-size:13.5px;color:var(--ink-soft);margin-top:8px;font-weight:600}
+  .ab-tile.dark{background:linear-gradient(155deg,var(--circuit),var(--circuit-ink));color:#fff}
+  .ab-tile.dark .big{color:var(--volt)}
+  .ab-tile.dark .lbl{color:#a9bce6}
+
+  /* ---- GALERIE ---- */
+  .gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .gal{position:relative;border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:.3s;cursor:pointer;border:1px solid var(--line)}
+  .gal::after{content:"→";position:absolute;top:20px;right:22px;font-size:20px;font-weight:800;opacity:0;transform:translateX(-6px);transition:.3s}
+  .gal:hover{transform:translateY(-5px);box-shadow:0 30px 56px -30px rgba(0,0,0,.4)}
+  .gal:hover::after{opacity:1;transform:translateX(0)}
+  .gal .gt{font-size:21px;font-weight:800;position:relative;z-index:2}
+  .gal .gs{font-size:13.5px;font-weight:600;margin-top:4px;position:relative;z-index:2;opacity:.85}
+  .gal.g1{background:linear-gradient(155deg,#fff4cc,#ffdf7a)}.gal.g1 .gt,.gal.g1 .gs,.gal.g1::after{color:#7a5800}
+  .gal.g2{background:linear-gradient(155deg,#0a2a6b,#06183f)}.gal.g2 .gt,.gal.g2::after{color:#fff}.gal.g2 .gs{color:#a9bce6}
+  .gal.g3{background:linear-gradient(155deg,#ffd9e6,#ff9ec0)}.gal.g3 .gt,.gal.g3 .gs,.gal.g3::after{color:#8a1f4f}
+
+  /* ---- CONTACT ---- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .contact-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:40px}
+  .contact-card.accent{position:relative;background:linear-gradient(150deg,var(--circuit),var(--circuit-ink));color:#fff;overflow:hidden}
+  .contact-card.accent::before{content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,203,5,.3),transparent 70%)}
+  .contact-card h3{font-size:22px;font-weight:800;margin-bottom:24px;position:relative}
+  .c-row{display:flex;gap:14px;padding:14px 0;align-items:flex-start;border-bottom:1px solid var(--line)}
+  .contact-card.accent .c-row{border-bottom-color:rgba(255,255,255,.14)}
+  .c-row:last-child{border-bottom:0}
+  .c-row .c-ic{width:42px;height:42px;border-radius:12px;background:rgba(27,92,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .contact-card.accent .c-row .c-ic{background:rgba(255,255,255,.12)}
+  .c-row .c-ic svg{width:20px;height:20px}
+  .c-row .c-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim)}
+  .contact-card.accent .c-row .c-lbl{color:#9fb6e8}
+  .c-row .c-val{font-weight:700;font-size:16px}
+  .c-row .c-val a:hover{color:var(--volt-deep)}
+  .contact-card.accent .c-row .c-val a:hover{color:var(--volt)}
+  .people{display:flex;gap:14px;flex-wrap:wrap;position:relative}
+  .person{flex:1;min-width:170px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);border-radius:15px;padding:20px;transition:.25s}
+  .person:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+  .person .pn{font-weight:800;font-size:16px}
+  .person .pr{font-size:12px;color:#9fb6e8;text-transform:uppercase;letter-spacing:.06em;margin:4px 0 12px}
+  .person a{font-weight:700;color:var(--volt)}
+  .btn-volt{background:var(--volt);color:var(--circuit-ink);box-shadow:0 14px 30px -12px rgba(245,158,11,.7);width:100%;justify-content:center}
+  .btn-volt:hover{background:#fff;transform:translateY(-2px)}
+
+  /* ---- CTA BAND ---- */
+  .cta-band{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--volt),var(--volt-deep))}
+  .cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 90% 120%,rgba(255,255,255,.4),transparent 60%)}
+  .cta-band .wrap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:30px;padding:58px 24px;flex-wrap:wrap}
+  .cta-band h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;color:var(--circuit-ink);max-width:20ch;line-height:1.1}
+  .cta-band p{color:#6b4e00;font-weight:600;margin-top:8px}
+
+  /* ---- FOOTER ---- */
+  footer{background:var(--circuit-ink);color:#a9bce6;padding:64px 0 32px}
+  .foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-brand .l1{font-weight:800;font-size:21px;color:#fff}
+  .foot-brand .l1 b{color:var(--volt)}
+  .foot-brand p{margin-top:14px;font-size:14px;max-width:38ch}
+  .foot-col h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--volt);margin-bottom:16px}
+  .foot-col a,.foot-col div{display:block;font-size:14.5px;color:#cdd9f2;padding:5px 0}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:26px;font-size:13px;color:#7e94c4}
+  .foot-bottom a:hover{color:var(--volt)}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:920px){
+    .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr;gap:38px}
+    .svc-grid{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+    .stats .wrap{grid-template-columns:repeat(2,1fr);gap:30px 20px}
+  }
+  @media(max-width:760px){
+    nav.menu,.nav-cta{display:none}
+    .burger{display:flex}
+    .mobile-menu.open{display:block}
+    section{padding:64px 0}
+    .strip .s-left{display:none}
+    .gal-grid{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<!-- TOP STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div class="s-left">Innenstetten 26 · 94505 Bernried · Niederbayern</div>
+    <div class="s-right">
+      <span class="live"><span class="dot"></span> Mo–Fr für Sie erreichbar</span>
+      <span>📞 <a href="tel:+499905707494">09905 / 707494</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">
+      <span class="bolt"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11L9 22l9-12.5h-6.5L13 2z" fill="#06183f"/></svg></span>
+      <span><span class="l1">MR<b>·</b>Elektrotechnik</span><br><span class="l2">Mayer &amp; Riedl GdbR</span></span>
+    </a>
+    <nav class="menu">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#ueber">Über uns</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <a href="#kontakt" class="nav-cta">Angebot anfragen →</a>
+    <div class="burger" onclick="document.getElementById('mm').classList.toggle('open')"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-menu" id="mm">
+    <a href="#top">Home</a><a href="#leistungen">Leistungen</a><a href="#ueber">Über uns</a><a href="#galerie">Galerie</a><a href="#kontakt">Kontakt</a><a href="#impressum">Impressum</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="mesh"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <svg class="circuit-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none">
+    <g stroke="#1b5cff" stroke-width="1.5">
+      <path d="M0 120 H300 V260 H520"/><path d="M1200 80 H980 V200 H760"/><path d="M1100 520 H880 V380"/><path d="M60 560 V440 H240"/>
+    </g>
+    <g fill="#ffcb05"><circle cx="520" cy="260" r="4"/><circle cx="880" cy="380" r="4"/></g>
+    <g fill="#1b5cff"><circle cx="300" cy="120" r="4"/><circle cx="980" cy="200" r="4"/><circle cx="240" cy="440" r="4"/></g>
+  </svg>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge"><span class="dot"></span> Photovoltaik · Elektro · Events · LED</span>
+      <h1>Strom, Sonne und <span class="hl"><span class="grad">Technik</span></span> aus einer Hand.</h1>
+      <p class="lead">Planung, Montage, Wartung und Reparatur von Photovoltaikanlagen, Elektroinstallationen, Veranstaltungstechnik und LED-Technik – zuverlässig für Privat und Gewerbe in der Region Bernried.</p>
+      <div class="hero-cta">
+        <a href="#kontakt" class="btn btn-primary">Jetzt anfragen →</a>
+        <a href="#leistungen" class="btn btn-ghost">Leistungen ansehen</a>
+      </div>
+      <div class="hero-trust">
+        <div class="chips"><span class="chip c1">☀</span><span class="chip c2">⚡</span><span class="chip c3">♪</span></div>
+        <span>Vier Fachbereiche &mdash; ein verlässlicher Partner vor Ort.</span>
+      </div>
+    </div>
+    <!-- BENTO -->
+    <div class="bento">
+      <div class="cell pv">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 0l2.5-2M12 6L9.5 4M4 11h16l-2 9H6l-2-9z" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ct">Photovoltaik</div><div class="cs">Dach &amp; Solarpark</div>
+      </div>
+      <div class="cell el">
+        <div>
+          <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L5 13h6l-2 9 8-12h-6l2-8z" stroke="#ffcb05" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <div class="ct">Elektro&shy;installation</div><div class="cs">Neubau · Sanierung · SAT</div>
+        </div>
+        <div class="big">24/7</div>
+      </div>
+      <div class="cell ev">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18V5l9-2v13M9 18a2 2 0 11-4 0 2 2 0 014 0zm9-2a2 2 0 11-4 0 2 2 0 014 0z" stroke="#ff5d8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ct">Events</div><div class="cs">Ton · Licht · Laser</div>
+      </div>
+      <div class="cell led">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6m-5 3h4M12 2a7 7 0 00-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0012 2z" stroke="#10c8a8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ct">LED-Technik</div><div class="cs">Innen &amp; Außen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="st"><div class="k" data-count="4">4</div><div class="l">Fachbereiche</div></div>
+    <div class="st"><div class="k">PV</div><div class="l">Dach &amp; Solarpark</div></div>
+    <div class="st"><div class="k" data-count="2">2</div><div class="l">Meister vor Ort</div></div>
+    <div class="st"><div class="k" data-count="100" data-suffix="%">100%</div><div class="l">Region Niederbayern</div></div>
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Leistungen</span>
+      <h2>Vier Fachbereiche, ein Anbieter</h2>
+      <p>Von der Solaranlage bis zur Bühnenbeleuchtung – wir planen, montieren, warten und reparieren.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc">
+        <span class="num">01</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 0l2.5-2M12 6L9.5 4M4 11h16l-2 9H6l-2-9z" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Photovoltaik</h3>
+        <p>Planung, Montage, Wartung und Reparatur von Dachanlagen und Solarparks.</p>
+        <ul><li>Planung</li><li>Montage</li><li>Wartung</li><li>Reparatur</li><li>Dachanlagen</li><li>Solarparks</li></ul>
+      </div>
+      <div class="svc">
+        <span class="num">02</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2L5 13h6l-2 9 8-12h-6l2-8z" stroke="#1b5cff" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <h3>Elektroinstallation</h3>
+        <p>Komplette Elektrik für Neubau, Sanierung und Umbau – inklusive SAT-Anlagen.</p>
+        <ul><li>Neubau</li><li>Sanierung</li><li>Umbau</li><li>Reparaturen</li><li>SAT-Anlagen</li></ul>
+      </div>
+      <div class="svc">
+        <span class="num">03</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18V5l9-2v13M9 18a2 2 0 11-4 0 2 2 0 014 0zm9-2a2 2 0 11-4 0 2 2 0 014 0z" stroke="#ff5d8f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Veranstaltungstechnik</h3>
+        <p>Ton, Licht und Lasersysteme – Verleih und Programmierung für Ihr Event.</p>
+        <ul><li>Tontechnik</li><li>Lichttechnik</li><li>Lasersysteme</li><li>Verleih</li><li>Programmierung</li></ul>
+      </div>
+      <div class="svc">
+        <span class="num">04</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6m-5 3h4M12 2a7 7 0 00-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0012 2z" stroke="#10c8a8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>LED-Technik</h3>
+        <p>Individuelle Beleuchtungslösungen für Gastronomie, Wohnraum, Hallen und Außenbereiche.</p>
+        <ul><li>Gastronomie</li><li>Wohnraum</li><li>Hallenbeleuchtung</li><li>Außenbeleuchtung</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER UNS -->
+<section class="about" id="ueber">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="sec-eyebrow">Über uns</span>
+        <h2>Ihr Fachpartner für Energie &amp; Technik</h2>
+        <p>MR-Elektrotechnik wird als GdbR von Roman Mayer und Günter Riedl geführt. Wir verbinden solide Elektrotechnik mit moderner Energie- und Veranstaltungstechnik.</p>
+        <div class="feat"><span class="fi">✓</span><span><span class="ft">Alles aus einer Hand</span><br><span class="fs">Von der Solaranlage bis zur kompletten Elektroinstallation im Neubau.</span></span></div>
+        <div class="feat"><span class="fi">✓</span><span><span class="ft">Technik für Ihr Event</span><br><span class="fs">Ton, Licht und Laser – inklusive Verleih und Programmierung.</span></span></div>
+        <div class="sig">⚡ Roman Mayer &amp; Günter Riedl</div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="ab-tile"><div class="big">PV</div><div class="lbl">Photovoltaik &amp; Speicher</div></div>
+        <div class="ab-tile dark"><div class="big">⚡</div><div class="lbl">Elektroinstallation</div></div>
+        <div class="ab-tile dark"><div class="big">🎚</div><div class="lbl">Veranstaltungstechnik</div></div>
+        <div class="ab-tile"><div class="big">LED</div><div class="lbl">Beleuchtungslösungen</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="sec-eyebrow" style="justify-content:center">Galerie</span>
+      <h2>Einblicke in unsere Arbeit</h2>
+      <p>Ein Auszug unserer Projekte aus Photovoltaik, Elektroinstallation und Veranstaltungstechnik.</p>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gal g1"><div class="gt">☀️ Photovoltaik</div><div class="gs">Dachanlagen &amp; Solarparks</div></div>
+      <div class="gal g2"><div class="gt">⚡ Installation</div><div class="gs">Neubau &amp; Sanierung</div></div>
+      <div class="gal g3"><div class="gt">🎶 Events</div><div class="gs">Ton · Licht · Laser</div></div>
+    </div>
+    <p style="text-align:center;margin-top:28px;color:var(--ink-dim);font-size:14px" class="reveal">Platzhalter – hier können Ihre echten Projektfotos eingesetzt werden.</p>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="about" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Kontakt</span>
+      <h2>Ihr Kontakt zu uns</h2>
+      <p>Haben Sie Fragen zu unseren Produkten oder Dienstleistungen? Unser kompetentes Team ist gerne für Sie da – telefonisch während der Geschäftszeiten oder per E-Mail.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-card">
+        <h3>Kontaktdaten</h3>
+        <div class="c-row">
+          <span class="c-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.7-7-11a7 7 0 0114 0c0 5.3-7 11-7 11z" stroke="#1b5cff" stroke-width="1.7"/><circle cx="12" cy="10" r="2.5" stroke="#1b5cff" stroke-width="1.7"/></svg></span>
+          <div><div class="c-lbl">Adresse</div><div class="c-val">Innenstetten 26<br>94505 Bernried</div></div>
+        </div>
+        <div class="c-row">
+          <span class="c-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="#1b5cff" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+          <div><div class="c-lbl">Telefon · Fax</div><div class="c-val"><a href="tel:+499905707494">09905 / 707494</a><br><span style="font-weight:500;color:var(--ink-soft);font-size:14px">Fax: 09905 / 707658</span></div></div>
+        </div>
+        <div class="c-row">
+          <span class="c-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6l9 6 9-6M3 6h18v12H3V6z" stroke="#1b5cff" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+          <div><div class="c-lbl">E-Mail</div><div class="c-val"><a href="mailto:info@mr-elektrotechnik.com">info@mr-elektrotechnik.com</a></div></div>
+        </div>
+      </div>
+      <div class="contact-card accent">
+        <h3>Ihre Ansprechpartner</h3>
+        <div class="people">
+          <div class="person"><div class="pn">Roman Mayer</div><div class="pr">Geschäftsführer</div><a href="tel:+4915161417721">📱 0151 / 61417721</a></div>
+          <div class="person"><div class="pn">Günter Riedl</div><div class="pr">Geschäftsführer</div><a href="tel:+491712839867">📱 0171 / 2839867</a></div>
+        </div>
+        <div style="margin-top:22px;position:relative">
+          <a href="mailto:info@mr-elektrotechnik.com" class="btn btn-volt">Nachricht schreiben →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2>Bereit für Ihr nächstes Projekt?</h2>
+      <p>Rufen Sie uns an – wir setzen uns zeitnah mit Ihnen in Verbindung.</p>
+    </div>
+    <a href="tel:+499905707494" class="btn" style="background:var(--circuit-ink);color:#fff">📞 09905 / 707494</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="impressum">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="l1">MR<b>·</b>Elektrotechnik</div>
+        <p>Mayer Roman &amp; Riedl Günter GdbR. Photovoltaik, Elektroinstallation, Veranstaltungstechnik und LED-Technik aus Bernried.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Navigation</h4>
+        <a href="#top">Home</a><a href="#leistungen">Leistungen</a><a href="#ueber">Über uns</a><a href="#galerie">Galerie</a><a href="#kontakt">Kontakt</a>
+      </div>
+      <div class="foot-col">
+        <h4>Impressum</h4>
+        <div>GdbR Roman Mayer &amp; Günter Riedl</div>
+        <div>Innenstetten 26, 94505 Bernried</div>
+        <div>Tel: 09905 / 707494</div>
+        <div>USt-ID: DE317010668</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 MR-Elektrotechnik · Mayer &amp; Riedl GdbR</div>
+      <div style="display:flex;gap:22px"><a href="#impressum">Impressum</a><a href="#impressum">Datenschutz</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // reveal
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // mobile menu close
+  document.querySelectorAll('#mm a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mm').classList.remove('open')));
+  // nav shadow on scroll
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10));
+  // animated counters
+  const cio=new IntersectionObserver((es)=>{es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';
+    let t0=null;const dur=1100;
+    const step=(t)=>{if(!t0)t0=t;const p=Math.min((t-t0)/dur,1);el.textContent=Math.round(p*end)+suf;if(p<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step);cio.unobserve(el);
+  });},{threshold:.5});
+  document.querySelectorAll('.k[data-count]').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
